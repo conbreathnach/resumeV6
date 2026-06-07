@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conall Breathnach builds practical software, CAD prototypes, sustainability projects, and engineering work.">
+  <title>Conall Breathnach | Software & CAD Engineering</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #5f6368;
+      --paper: #fbfaf7;
+      --surface: #ffffff;
+      --line: #ded8ce;
+      --steel: #315e73;
+      --copper: #b76e3f;
+      --mint: #3f8f7b;
+      --gold: #d9a441;
+      --shadow: 0 24px 80px rgba(37, 39, 42, 0.14);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+      background: rgba(251, 250, 247, 0.84);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.86rem;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      min-height: 40px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      color: #383838;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(49, 94, 115, 0.1);
+      color: var(--steel);
+      outline: none;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(23, 23, 23, 0.18);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 92vh;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: end;
+      padding: 132px 0 42px;
+      background:
+        linear-gradient(105deg, rgba(251, 250, 247, 0.98) 0%, rgba(251, 250, 247, 0.9) 43%, rgba(251, 250, 247, 0.08) 74%),
+        linear-gradient(135deg, #d6e5e0 0%, #f3dfc7 42%, #cdd7dd 100%);
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .blueprint {
+      position: absolute;
+      right: max(-110px, -8vw);
+      bottom: -6vh;
+      width: min(820px, 74vw);
+      opacity: 0.95;
+      filter: drop-shadow(0 30px 55px rgba(49, 94, 115, 0.18));
+    }
+
+    .blueprint-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(49, 94, 115, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(49, 94, 115, 0.22) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%);
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 710px);
+      gap: 28px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 7px 12px;
+      border: 1px solid rgba(49, 94, 115, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--steel);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 5px rgba(63, 143, 123, 0.14);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 20px;
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 610px;
+      margin-bottom: 30px;
+      color: #3f4245;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 850;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0 16px 36px rgba(23, 23, 23, 0.2);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+    }
+
+    .hero-stats {
+      width: min(1180px, calc(100% - 32px));
+      margin: 44px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid rgba(23, 23, 23, 0.12);
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      min-height: 112px;
+      padding: 22px;
+      border-right: 1px solid rgba(23, 23, 23, 0.1);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .section.alt {
+      background: #ffffff;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+
+    .label {
+      margin-bottom: 12px;
+      color: var(--copper);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4.6vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 18px 48px rgba(23, 23, 23, 0.08);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+      border-radius: 8px;
+      background: #eef4f2;
+      color: var(--steel);
+    }
+
+    .service-card:nth-child(2) .icon {
+      background: #f8eee7;
+      color: var(--copper);
+    }
+
+    .service-card:nth-child(3) .icon {
+      background: #f7f1dd;
+      color: #8f6b15;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .service-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .project-band {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .project-visual {
+      position: relative;
+      min-height: 470px;
+      border: 1px solid rgba(23, 23, 23, 0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(49, 94, 115, 0.92), rgba(63, 143, 123, 0.62)),
+        #d7e6df;
+      box-shadow: var(--shadow);
+    }
+
+    .project-visual svg {
+      width: 100%;
+      height: 100%;
+      min-height: 470px;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-item h3 {
+      margin-bottom: 8px;
+      font-size: 1.22rem;
+    }
+
+    .project-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .skills-panel {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .availability {
+      padding: 34px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .availability h2 {
+      font-size: clamp(1.9rem, 3vw, 3rem);
+    }
+
+    .availability p {
+      color: rgba(251, 250, 247, 0.72);
+    }
+
+    .availability .button {
+      margin-top: 18px;
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 12px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .skill-cloud span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid #d8d1c4;
+      border-radius: 999px;
+      color: #3e4144;
+      font-weight: 750;
+      background: #fbfaf7;
+    }
+
+    .contact-section {
+      padding: 88px 0;
+      background: var(--steel);
+      color: #fff;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-section h2 {
+      margin-bottom: 18px;
+      max-width: 730px;
+    }
+
+    .contact-section p {
+      max-width: 640px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.08rem;
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 12px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .contact-card a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      font-weight: 800;
+    }
+
+    .contact-card a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    footer {
+      padding: 28px 0;
+      background: #102c38;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 112px;
+      }
+
+      .blueprint {
+        right: -180px;
+        width: 780px;
+        opacity: 0.42;
+      }
+
+      .hero-stats,
+      .service-grid,
+      .project-band,
+      .skills-panel,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        margin-top: 36px;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.1);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .project-visual,
+      .project-visual svg {
+        min-height: 360px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .contact-pill {
+        display: none;
+      }
+
+      .hero {
+        padding-bottom: 28px;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 16vw, 4.8rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .service-card,
+      .availability,
+      .skill-cloud,
+      .contact-card {
+        padding: 22px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Conall Breathnach home">
+        <span class="brand-mark">CB</span>
+        <span>Conall Breathnach</span>
+      </a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </div>
+      <a class="contact-pill" href="mailto:conbreathnach@gmail.com">Start a project</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="blueprint-grid"></div>
+        <svg class="blueprint" viewBox="0 0 900 760" role="img" aria-label="Abstract software and CAD workspace illustration">
+          <defs>
+            <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="1" stop-color="#eef6f3" stop-opacity="0.72"/>
+            </linearGradient>
+            <linearGradient id="copperLine" x1="0" x2="1">
+              <stop stop-color="#b76e3f"/>
+              <stop offset="1" stop-color="#d9a441"/>
+            </linearGradient>
+          </defs>
+          <path d="M725 82c95 69 150 183 129 292-22 112-123 220-243 275-121 55-260 56-363 0C145 594 77 481 73 360 68 238 128 109 233 47 338-15 548-46 725 82Z" fill="#ffffff" opacity="0.55"/>
+          <g transform="translate(118 136)">
+            <rect x="0" y="0" width="560" height="340" rx="18" fill="url(#panel)" stroke="#315e73" stroke-width="3"/>
+            <rect x="34" y="42" width="230" height="142" rx="10" fill="#102c38" opacity="0.95"/>
+            <path d="M62 76h118M62 108h154M62 140h86M62 172h138" stroke="#68d2b5" stroke-width="8" stroke-linecap="round"/>
+            <rect x="306" y="44" width="180" height="140" rx="12" fill="#f9f1e5" stroke="#b76e3f" stroke-width="3"/>
+            <path d="M356 162 396 72l42 90H356Z" fill="none" stroke="#315e73" stroke-width="8" stroke-linejoin="round"/>
+            <circle cx="397" cy="117" r="19" fill="#d9a441"/>
+            <path d="M66 240h424M66 284h358" stroke="#315e73" stroke-width="5" stroke-linecap="round" opacity="0.36"/>
+            <circle cx="500" cy="260" r="38" fill="#3f8f7b"/>
+            <path d="M486 260h28M500 246v28" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(424 428)">
+            <rect x="0" y="0" width="300" height="190" rx="18" fill="#fffaf2" stroke="#315e73" stroke-width="3"/>
+            <path d="M44 146 84 46h112l58 100H44Z" fill="none" stroke="url(#copperLine)" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M84 46 134 146M196 46 134 146" stroke="#315e73" stroke-width="5" opacity="0.75"/>
+            <circle cx="84" cy="46" r="10" fill="#315e73"/>
+            <circle cx="196" cy="46" r="10" fill="#315e73"/>
+            <circle cx="134" cy="146" r="10" fill="#315e73"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Software, CAD and practical engineering</p>
+          <h1 id="hero-title">Conall Breathnach</h1>
+          <p class="hero-copy">
+            I design useful digital tools, 3D models, and sustainability-minded prototypes that move from idea to working build.
+            Available for part-time work, summer experience, and focused freelance projects.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="mailto:conbreathnach@gmail.com">Email me</a>
+            <a class="button secondary" href="#projects">See selected work</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="Highlights">
+        <div class="stat">
+          <strong>YES 2025-26</strong>
+          <span>Part of Colaiste Cholmcille's winning hydrogen train project</span>
+        </div>
+        <div class="stat">
+          <strong>CAD</strong>
+          <span>3D modeling, prototyping and technical drawing</span>
+        </div>
+        <div class="stat">
+          <strong>Code</strong>
+          <span>HTML, JavaScript, Python and Microbit builds</span>
+        </div>
+        <div class="stat">
+          <strong>Builds</strong>
+          <span>Hardware assembly and practical project work</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-heading">
+          <p class="label">What I Do</p>
+          <h2>Clear thinking for hands-on technical work.</h2>
+          <p>
+            I like the space where software, CAD, sustainability, and hardware meet: quick experiments,
+            precise models, small apps, and practical solutions that can be tested in the real world.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div>
+              <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Software Builds</h3>
+              <p>Small websites, JavaScript interfaces, Python experiments, and Raspberry Pi workflows.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3 3 8l9 5 9-5-9-5ZM3 8v8l9 5 9-5V8M12 13v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>CAD & Prototypes</h3>
+              <p>Fusion 360 and Tinkercad models for 3D printing, mechanical ideas, and project mockups.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 7h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4M9 7a3 3 0 1 1 6 0v3H9V7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Project Support</h3>
+              <p>Research, setup, hardware configuration, documentation, and collaborative engineering tasks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="projects">
+      <div class="container project-band">
+        <div class="project-visual" aria-hidden="true">
+          <svg viewBox="0 0 620 520">
+            <defs>
+              <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="2" fill="rgba(255,255,255,0.28)"/>
+              </pattern>
+            </defs>
+            <rect width="620" height="520" fill="url(#dots)"/>
+            <g transform="translate(82 72)">
+              <rect x="0" y="0" width="456" height="306" rx="16" fill="rgba(255,255,255,0.94)"/>
+              <rect x="30" y="34" width="190" height="116" rx="10" fill="#102c38"/>
+              <path d="M58 68h92M58 96h122M58 124h70" stroke="#75d9c1" stroke-width="7" stroke-linecap="round"/>
+              <rect x="250" y="34" width="150" height="116" rx="10" fill="#f8eee7"/>
+              <path d="M286 130h78l-38-70-40 70Z" fill="none" stroke="#b76e3f" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M34 210h358M34 248h278" stroke="#315e73" stroke-width="6" stroke-linecap="round" opacity="0.42"/>
+            </g>
+            <g transform="translate(150 326)">
+              <rect x="0" y="0" width="320" height="118" rx="14" fill="rgba(255,250,242,0.96)"/>
+              <path d="M44 82 82 34h96l84 48H44Z" fill="none" stroke="#315e73" stroke-width="7" stroke-linejoin="round"/>
+              <circle cx="82" cy="34" r="9" fill="#d9a441"/>
+              <circle cx="178" cy="34" r="9" fill="#d9a441"/>
+              <circle cx="262" cy="82" r="9" fill="#d9a441"/>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="section-heading">
+            <p class="label">Selected Work</p>
+            <h2>Projects with a visible finish line.</h2>
+            <p>
+              The focus is simple: understand the problem, build a useful version, then improve from what the prototype teaches.
+            </p>
+          </div>
+          <div class="project-list">
+            <article class="project-item">
+              <h3>Hydrogen Train: A Cleaner Future for Connemara</h3>
+              <p>
+                Part of the Colaiste Cholmcille 2nd year team that won the YES Campaign 2025-2026
+                for Youth Engagement in Sustainability, with support from Irish Rail.
+              </p>
+            </article>
+            <article class="project-item">
+              <h3>Personal app experiments</h3>
+              <p>Small JavaScript and Python builds that turn ideas into working interfaces and utilities.</p>
+            </article>
+            <article class="project-item">
+              <h3>3D model development</h3>
+              <p>Mechanical parts, prototype shapes, and technical drawings prepared for testing or printing.</p>
+            </article>
+            <article class="project-item">
+              <h3>Hardware setup and repair</h3>
+              <p>Custom computer builds, component configuration, operating systems, and practical troubleshooting.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container skills-panel">
+        <aside class="availability">
+          <p class="label">Availability</p>
+          <h2>Open to useful, real-world work.</h2>
+          <p>
+            Part-time opportunities, summer internships, work experience, freelance CAD projects,
+            and collaborative engineering builds are all welcome.
+          </p>
+          <a class="button" href="mailto:conbreathnach@gmail.com">Talk to me</a>
+        </aside>
+
+        <div class="skill-cloud" aria-label="Skills and tools">
+          <span>HTML</span>
+          <span>JavaScript basics</span>
+          <span>Python</span>
+          <span>Scratch</span>
+          <span>Microbit</span>
+          <span>Raspberry Pi</span>
+          <span>Fusion 360</span>
+          <span>Tinkercad</span>
+          <span>CAD design</span>
+          <span>3D printing</span>
+          <span>Technical drawing</span>
+          <span>Mechanical design</span>
+          <span>Windows</span>
+          <span>Linux</span>
+          <span>Hardware assembly</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-wrap">
+        <div>
+          <p class="label">Contact</p>
+          <h2>Have a project, placement, or practical problem?</h2>
+          <p>
+            Send a note with what you are building, what stage it is at, and where help would make the biggest difference.
+          </p>
+        </div>
+        <div class="contact-card" aria-label="Contact details">
+          <a href="mailto:conbreathnach@gmail.com">
+            <span>conbreathnach@gmail.com</span>
+            <span aria-hidden="true">-></span>
+          </a>
+          <a href="tel:+353876097035">
+            <span>087 609 7035</span>
+            <span aria-hidden="true">-></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Conall Breathnach</span>
+      <span id="year">2026</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
